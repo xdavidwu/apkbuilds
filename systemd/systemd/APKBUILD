@@ -1,7 +1,7 @@
 # Contributor: xdavidwu <xdavidwuph@gmail.com>
 # Maintainer: xdavidwu <xdavidwuph@gmail.com>
 pkgname=systemd
-pkgver=262.3
+pkgver=263
 pkgrel=0
 pkgdesc="System and Service Manager"
 url="https://www.github.com/systemd/systemd"
@@ -16,8 +16,7 @@ checkdepends=""
 install="$pkgname.pre-install"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-bash-completion $pkgname-zsh-completion $pkgname-libs"
 source="$pkgname-$pkgver.tar.gz::https://github.com/systemd/systemd/archive/refs/tags/v$pkgver.tar.gz
-	0101-efi-do-not-set-wide-exec-charset.patch
-	0104-DNM-alpine-path-util-support-pre-usrmerge.patch"
+	0101-efi-do-not-set-wide-exec-charset.patch"
 pkgusers="systemd-network systemd-resolve systemd-coredump"
 pkggroups="systemd-journal"
 provides="hwids-udev=99999999 eudev=99 eudev-libs=99"
@@ -83,6 +82,25 @@ build() {
 		-Ddefault-user-shell=/bin/sh \
 		-Dgroup-render-mode=0660 \
 		-Dstoragetm=false \
+		-Dbattery-check=disabled \
+		-Dclonesetup=disabled \
+		-Defi-coverage=false \
+		-Defi-secondary-arch=disabled \
+		-Dexperimental=disabled \
+		-Dgrowfs=disabled \
+		-Dintegritysetup=disabled \
+		-Dmeasure=disabled \
+		-Dmime=enabled \
+		-Dpack-relative-relocs=true \
+		-Dptybroker=disabled \
+		-Dreport=disabled \
+		-Drust=disabled \
+		-Dsleep=disabled \
+		-Dstorage=disabled \
+		-Dvalidatefs=disabled \
+		-Dvarlink-monitord=false \
+		-Dvarlink-sftp=false \
+		-Dveritysetup=disabled \
 		. output
 	meson compile ${JOBS:+-j ${JOBS}} -C output
 }
@@ -107,7 +125,6 @@ dev() {
 }
 
 sha512sums="
-4c562fc39d3b1b5f14bdd4afe1f5eaaa44ca303a1ac94b41fe4b6ed2719d0e4405b09ada71b09301260e591ca13940486d4ac7884057cb51a563c0ac71ec5d78  systemd-262.3.tar.gz
+0ae47a48b6a468049a9c457a4aaf2de0790b736bd26aa5cfb49d321d92f21d1cca93669a3a609bc6c9fa99e0f9f7bd8e498955b6552a88f85bc779b497381bd0  systemd-263.tar.gz
 a0a5de09f9f4141505b4bb6867e7d698a4097eee0f663d864607b1edf0665bf91b5787482ce4f98d9e5c9feeb5d88baa83cfbcbf0fdb2c18d3c460342a0ef626  0101-efi-do-not-set-wide-exec-charset.patch
-f4e650037b07ea94e5e507ae6a45791f3eb9fb38b9c004baab5be5ab5bf0b135d289c9280c9462a72baec7aa8d4b1b6be0f230892fd901b8512e9789abe5831a  0104-DNM-alpine-path-util-support-pre-usrmerge.patch
 "
