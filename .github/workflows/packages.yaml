@@ -45,6 +45,7 @@ jobs:
           ABUILD_PRIV_KEY: ${{ secrets.ABUILD_PRIV_KEY }}
           ABUILD_PRIV_KEY_NAME: xdavidwu-GitHub-Actions-6946aa19.rsa
         run: |
+          touch /tmp/lock  # XXX
           mkdir -p ~/.config/abuild
           echo "$ABUILD_PRIV_KEY" > ~/.config/abuild/"$ABUILD_PRIV_KEY_NAME"
           cp "$ABUILD_PRIV_KEY_NAME".pub ~/.config/abuild/
